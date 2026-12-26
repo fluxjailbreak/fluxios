@@ -1,5 +1,5 @@
 Package: dylv.liquidass
-Name: LiquidAss
+Name: Liquid Glass dylv
 Version: 0.1.2t
 Architecture: iphoneos-arm64
 Maintainer: dylv
@@ -8,7 +8,7 @@ Filename: debs/dylv.liquidass_0.1.2t_iphoneos-arm64.deb
 Size: 3803856
 MD5sum: 9d010d8b022e603901022b1f2d51d9be
 SHA256: 97dbe2ece968f0e8b1420700ddaab631a2bc34ebdd846f3eca3531451aa1b8df
-Description: Tweak iOS rootless
+Description: Tạo giao diện liquid glass của iOS 26 cho thiết bị chạy iOS cũ
 
 Package: com.fluxios.ccaster
 Name: CCaster for iOS 15
@@ -20,4 +20,4 @@ Filename: debs/ccaster.deb
 Size: 389048
 MD5sum: a79ab57c414dbc26a6d6a6b8d754f147
 SHA256: f666e59e6aa039e061ae79e06dbfbae590d1bd01d79c7c35de792912cf653e83
-Description: CCaster for iOS 15 (rootless)
+Description: Tùy chỉnh giao diện control centre kéo thả icon giống iOS 18
