@@ -1,0 +1,11 @@
+Package: dylv.liquidass
+Name: LiquidAss
+Version: 0.1.2t
+Architecture: iphoneos-arm64
+Maintainer: dylv
+Section: Tweaks
+Filename: debs/dylv.liquidass_0.1.2t_iphoneos-arm64.deb
+Size: 3803856
+MD5sum: 9d010d8b022e603901022b1f2d51d9be
+SHA256: 97dbe2ece968f0e8b1420700ddaab631a2bc34ebdd846f3eca3531451aa1b8df
+Description: Tweak iOS rootless
