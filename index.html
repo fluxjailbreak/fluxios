@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flux Jailbreak iOS - Nguồn Sileo Chính Thức</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Cấu hình font chữ mặc định */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow-x: hidden;
+            background-color: #e0f2fe;
+        }
+
+        /* Hiệu ứng chuyển động zoom/pan chậm cho hình nền */
+        @keyframes slowZoomPan {
+            0% {
+                transform: scale(1) translate(0, 0);
+            }
+            50% {
+                transform: scale(1.08) translate(-1%, -1%);
+            }
+            100% {
+                transform: scale(1) translate(0, 0);
+            }
+        }
+
+        .bg-animated {
+            animation: slowZoomPan 22s ease-in-out infinite;
+        }
+
+        /* Hiệu ứng lơ lửng (Floating) cho Logo */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .logo-float {
+            animation: float 4.5s ease-in-out infinite;
+        }
+
+        /* Hiệu ứng xuất hiện tuần tự (Fade-in Up) */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            opacity: 0;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+
+        /* Hiệu ứng hạt ánh sáng / bong bóng bay nhẹ ở nền */
+        @keyframes riseBubble {
+            0% {
+                transform: translateY(105vh) scale(0.6);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.6;
+            }
+            80% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(186, 230, 253, 0.25));
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+            pointer-events: none;
+            animation: riseBubble linear infinite;
+        }
+
+        /* Phong cách kính mờ (Glassmorphism) */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.42);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 8px 32px rgba(14, 116, 144, 0.12);
+        }
+
+        .glass-feature {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-feature:hover {
+            background: rgba(255, 255, 255, 0.58);
+            transform: translateY(-6px);
+            box-shadow: 0 16px 36px rgba(2, 132, 199, 0.16);
+            border-color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Bo góc kiểu squircle iOS cho logo */
+        .ios-icon {
+            border-radius: 22.5%;
+            transition: all 0.4s ease;
+        }
+
+        .ios-icon-wrapper:hover .ios-icon {
+            box-shadow: 0 20px 45px rgba(14, 165, 233, 0.45), 0 0 25px rgba(125, 211, 252, 0.6);
+            transform: scale(1.04);
+        }
+
+        /* Hiệu ứng Toast thông báo */
+        #toast {
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Nút TikTok với hiệu ứng hover mượt mà */
+        .tiktok-btn {
+            background: rgba(15, 23, 42, 0.9);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .tiktok-btn:hover {
+            background: rgba(15, 23, 42, 1);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.35), 0 0 15px rgba(56, 189, 248, 0.35);
+        }
+    </style>
+</head>
+<body class="relative min-h-screen text-slate-800 flex flex-col justify-between selection:bg-sky-200 selection:text-sky-900">
+
+    <!-- LỚP HÌNH NỀN TOÀN MÀN HÌNH -->
+    <div class="fixed inset-0 -z-20 overflow-hidden bg-gradient-to-br from-sky-200 via-sky-100 to-cyan-200">
+        <div 
+            class="w-full h-full bg-cover bg-center bg-animated"
+            style="background-image: url('image_8b2fb5.jpg'), linear-gradient(135deg, #bae6fd 0%, #e0f2fe 50%, #7dd3fc 100%);"
+        ></div>
+        <!-- Lớp phủ làm mờ nhẹ (Backdrop Blur) tông xanh nhạt -->
+        <div class="absolute inset-0 bg-gradient-to-b from-sky-100/55 via-sky-50/45 to-cyan-100/60 backdrop-blur-[6px]"></div>
+    </div>
+
+    <!-- KHU VỰC HẠT ÁNH SÁNG / BONG BÓNG BAY NHẸ -->
+    <div id="bubbles-container" class="fixed inset-0 -z-10 overflow-hidden pointer-events-none"></div>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-12 pb-10 flex flex-col items-center">
+        
+        <!-- LOGO CHÍNH (ICON IOS) -->
+        <div class="ios-icon-wrapper logo-float animate-fade-up mb-7 cursor-pointer">
+            <img 
+                src="Gemini_Generated_Image (2).png" 
+                alt="Flux Jailbreak iOS Logo" 
+                onerror="this.src='https://placehold.co/160x160/0ea5e9/ffffff?text=Flux'"
+                class="ios-icon w-28 h-28 sm:w-36 sm:h-36 object-cover shadow-2xl border border-white/70"
+            >
+        </div>
+
+        <!-- BADGE TRẠNG THÁI -->
+        <div class="animate-fade-up delay-100 mb-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/55 border border-white/80 backdrop-blur-md shadow-sm">
+            <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-500"></span>
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-sky-900 tracking-wide">Nguồn Sileo Chính Thức</span>
+        </div>
+
+        <!-- TIÊU ĐỀ & LỜI CHÀO -->
+        <div class="text-center max-w-2xl mx-auto mb-8 animate-fade-up delay-200">
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 drop-shadow-sm mb-4 leading-tight">
+                Chào mừng đến với <br class="sm:hidden">
+                <span class="bg-gradient-to-r from-sky-600 via-blue-600 to-cyan-500 bg-clip-text text-transparent">Flux Jailbreak</span>
+            </h1>
+            <p class="text-base sm:text-lg text-slate-700 leading-relaxed font-normal px-2">
+                Mở khóa giới hạn, tùy biến thiết bị iOS của bạn một cách mượt mà, tinh tế và an toàn với kho tinh chỉnh (tweaks) được chọn lọc kỹ lưỡng.
+            </p>
+        </div>
+
+        <!-- KHUNG NGUỒN SILEO & CÁC NÚT HÀNH ĐỘNG -->
+        <section class="w-full max-w-2xl glass-card rounded-3xl p-5 sm:p-7 mb-10 animate-fade-up delay-300">
+            <label for="repo-url" class="block text-xs sm:text-sm font-semibold text-sky-900 uppercase tracking-wider mb-3 text-center sm:text-left">
+                Đường dẫn nguồn Sileo (Repo URL)
+            </label>
+
+            <!-- Ô hiển thị Link + Nút Sao chép -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <div class="relative flex-1">
+                    <input 
+                        id="repo-url" 
+                        type="text" 
+                        readonly 
+                        value="https://fluxjailbreak.github.io/fluxios/"
+                        class="w-full px-4 py-3.5 rounded-2xl bg-white/70 border border-white/90 text-slate-800 font-medium text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-sky-400/60 select-all shadow-inner"
+                    >
+                </div>
+
+                <!-- Nút Sao chép Link -->
+                <button 
+                    id="copy-btn"
+                    onclick="copyRepoLink()"
+                    class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white/80 hover:bg-white text-sky-700 font-semibold text-sm sm:text-base border border-sky-200/80 shadow-md hover:shadow-lg active:scale-95 transition-all duration-200 whitespace-nowrap cursor-pointer"
+                >
+                    <svg id="copy-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                    <svg id="check-icon" class="w-5 h-5 hidden text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    <span id="copy-text">Sao chép link</span>
+                </button>
+            </div>
+
+            <!-- Nút Thêm trực tiếp vào Sileo -->
+            <div class="mt-4">
+                <a 
+                    href="sileo://url/https://fluxjailbreak.github.io/fluxios/"
+                    class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-500 to-cyan-500 hover:from-sky-600 hover:via-blue-600 hover:to-cyan-600 text-white font-semibold text-sm sm:text-base shadow-lg shadow-sky-500/30 hover:shadow-xl hover:shadow-sky-500/40 active:scale-[0.98] transition-all duration-200"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                    <span>Thêm trực tiếp vào Sileo</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- KHU VỰC GIỚI THIỆU DEVELOPER (BIN) & TIKTOK -->
+        <section class="w-full max-w-2xl glass-card rounded-3xl p-5 sm:p-6 mb-10 animate-fade-up delay-400">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-5">
+                <!-- Thông tin Dev -->
+                <div class="flex items-center gap-4 text-center sm:text-left">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 p-0.5 shadow-lg shrink-0">
+                        <div class="w-full h-full rounded-[14px] bg-white/90 flex items-center justify-center text-sky-600">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 mb-1 text-[11px] font-bold uppercase tracking-wider text-sky-700 bg-sky-100/90 border border-sky-200 rounded-full">
+                            Developer
+                        </span>
+                        <h2 class="text-xl font-extrabold text-slate-900 leading-tight">Bin</h2>
+                        <p class="text-sm text-slate-600 mt-0.5">Người phát triển Flux Jailbreak iOS</p>
+                    </div>
+                </div>
+
+                <!-- Nút kết nối TikTok -->
+                <a 
+                    href="https://www.tiktok.com/@bebincute23062005" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="tiktok-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-2xl text-white font-semibold text-sm shadow-md active:scale-95"
+                >
+                    <!-- Icon TikTok -->
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                    </svg>
+                    <span>Theo dõi TikTok</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- KHU VỰC 3 TÍNH NĂNG NỔI BẬT -->
+        <section class="w-full grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 animate-fade-up delay-500">
+            <!-- Tính năng 1 -->
+            <div class="glass-feature rounded-3xl p-6 text-center sm:text-left">
+                <div class="w-12 h-12 mx-auto sm:mx-0 mb-4 rounded-2xl bg-sky-100/90 border border-white flex items-center justify-center text-sky-600 shadow-sm">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">Nhẹ &amp; Ổn định</h3>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                    Tối ưu hóa hiệu năng tối đa, không gây hao pin hay nóng máy trong quá trình sử dụng hàng ngày.
+                </p>
+            </div>
+
+            <!-- Tính năng 2 -->
+            <div class="glass-feature rounded-3xl p-6 text-center sm:text-left">
+                <div class="w-12 h-12 mx-auto sm:mx-0 mb-4 rounded-2xl bg-cyan-100/90 border border-white flex items-center justify-center text-cyan-600 shadow-sm">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">Hỗ trợ Sileo</h3>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                    Tương thích hoàn hảo với trình quản lý gói Sileo hiện đại, tốc độ tải nguồn nhanh và dễ dàng cài đặt.
+                </p>
+            </div>
+
+            <!-- Tính năng 3 -->
+            <div class="glass-feature rounded-3xl p-6 text-center sm:text-left">
+                <div class="w-12 h-12 mx-auto sm:mx-0 mb-4 rounded-2xl bg-blue-100/90 border border-white flex items-center justify-center text-blue-600 shadow-sm">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">Tùy biến không giới hạn</h3>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                    Cá nhân hóa giao diện, biểu tượng, cử chỉ và hệ thống iOS theo phong cách riêng của bạn.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="relative z-10 w-full py-6 text-center animate-fade-up delay-500">
+        <p class="text-xs sm:text-sm font-medium text-slate-700/90 drop-shadow-sm">
+            © 2026 Flux Jailbreak iOS. Tất cả quyền được bảo lưu.
+        </p>
+    </footer>
+
+    <!-- THÔNG BÁO TOAST KHI SAO CHÉP -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 pointer-events-none z-50 flex items-center gap-2.5 px-5 py-3 rounded-full bg-slate-900/85 text-white backdrop-blur-md shadow-2xl border border-white/15">
+        <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <span class="text-sm font-medium whitespace-nowrap">Đã sao chép đường dẫn nguồn Sileo!</span>
+    </div>
+
+    <script>
+        /**
+         * Hàm sao chép đường dẫn nguồn Sileo vào Clipboard
+         * Hỗ trợ tương thích tốt trên cả iFrame và thiết bị di động
+         */
+        let copyTimeout = null;
+        let toastTimeout = null;
+
+        function copyRepoLink() {
+            const input = document.getElementById('repo-url');
+            const copyBtn = document.getElementById('copy-btn');
+            const copyText = document.getElementById('copy-text');
+            const copyIcon = document.getElementById('copy-icon');
+            const checkIcon = document.getElementById('check-icon');
+
+            // Chọn văn bản và thực hiện lệnh copy
+            input.select();
+            input.setSelectionRange(0, 99999);
+
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                console.error('Không thể sao chép:', err);
+            }
+
+            // Đổi trạng thái nút sang "Đã sao chép!"
+            copyText.textContent = 'Đã sao chép!';
+            copyIcon.classList.add('hidden');
+            checkIcon.classList.remove('hidden');
+            copyBtn.classList.remove('text-sky-700', 'bg-white/80');
+            copyBtn.classList.add('text-emerald-700', 'bg-emerald-50/95', 'border-emerald-200');
+
+            // Hiển thị thông báo Toast
+            showToast();
+
+            // Khôi phục trạng thái nút sau 2.5 giây
+            if (copyTimeout) clearTimeout(copyTimeout);
+            copyTimeout = setTimeout(() => {
+                copyText.textContent = 'Sao chép link';
+                copyIcon.classList.remove('hidden');
+                checkIcon.classList.add('hidden');
+                copyBtn.classList.add('text-sky-700', 'bg-white/80');
+                copyBtn.classList.remove('text-emerald-700', 'bg-emerald-50/95', 'border-emerald-200');
+            }, 2500);
+        }
+
+        /**
+         * Hiển thị thông báo Toast mượt mà
+         */
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 2500);
+        }
+
+        /**
+         * Tạo các hạt ánh sáng / bong bóng xanh nhạt bay nhẹ ở nền
+         */
+        function createBubbles() {
+            const container = document.getElementById('bubbles-container');
+            const bubbleCount = 14;
+
+            for (let i = 0; i < bubbleCount; i++) {
+                const bubble = document.createElement('div');
+                bubble.classList.add('bubble');
+
+                // Kích thước ngẫu nhiên từ 14px đến 56px
+                const size = Math.random() * 42 + 14;
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+
+                // Vị trí ngang ngẫu nhiên
+                bubble.style.left = `${Math.random() * 100}%`;
+
+                // Thời gian bay và độ trễ ngẫu nhiên
+                const duration = Math.random() * 14 + 12;
+                const delay = Math.random() * 10;
+                bubble.style.animationDuration = `${duration}s`;
+                bubble.style.animationDelay = `-${delay}s`;
+
+                container.appendChild(bubble);
+            }
+        }
+
+        // Khởi tạo hiệu ứng bong bóng khi trang tải xong
+        window.addEventListener('DOMContentLoaded', createBubbles);
+    </script>
+</body>
+</html>
