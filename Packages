@@ -34,3 +34,50 @@ MD5sum: 0f1a8b39dcae75b25bbb245d1a1d1a00
 SHA256: f7f28d3f1e9a66028cfca5f4ed82defc2cd517376ea3b475d3bb7ea025d4a44e
 Description: Tùy chỉnh màn hình khóa nhiều trang giống iOS 16 cho iPhone chạy iOS 15
 
+Package: com.fluxios.26home
+Name: 26Home (ngkhoi)
+Version: 1.2.0
+Architecture: iphoneos-arm64
+Maintainer: ngkhoi
+Section: Tweaks
+Filename: debs/26home.ngkhoi.arm64.deb
+Size: 20118976
+MD5sum: 9dd0fff1582a6dbd84a74ff9ea7a9bc4
+SHA256: e38a13e406c06d676923b6f69a3dcd4db62c1c169be34afb1708fc6bdb17fd18
+Description: tùy chỉnh màn hình khóa của bạn như iOS 26 
+
+Package: com.fluxios.aim
+Name: AIM
+Version: 1.2.9
+Architecture: iphoneos-arm64
+Maintainer: fluxios
+Section: Tweaks
+Filename: debs/aim.arm64.deb
+Size: 2320288
+MD5sum: a6f052952f1aed81c36172ebbdf0b559
+SHA256: 6176cf919ca16ac83b9fdfd9c0fcc972eb6438e12a9e3a5860603ee4c425588f
+Description: tùy chỉnh màn hình khóa iPhone của bạn cho iOS 15
+
+Package: com.fluxios.aimpro
+Name: AIM Pro
+Version: 1.1.4
+Architecture: iphoneos-arm64
+Maintainer: fluxios
+Section: Tweaks
+Filename: debs/aimpro.arm64.deb
+Size: 2355948
+MD5sum: 48a8bce06276d6bc7f69bcc92c96d2d7
+SHA256: c8109d706db06d5584dc020d487cbd93c66d9af84992a41cfa9d6551ff4e2032
+Description: (BẢN NÂNG CẤP) tùy chỉnh màn hình khóa iPhone của bạn cho iOS 15 với nhiều phông chữ và có thể chỉnh ngoài màn hình khóa như iOS 16
+
+Package: com.fluxios.exiwall
+Name: Exiwall
+Version: 2.1.7
+Architecture: iphoneos-arm64
+Maintainer: fluxios
+Section: Tweaks
+Filename: debs/exiwall.arm64.deb
+Size: 23097604
+MD5sum: 27f1d7e4339e207a3661ed7995611fe1
+SHA256: 144b3e6e3229e19aeb837a37c3c7e7ce9f3fe23f4cea6afb051b07dc7ff6eb1b
+Description: tách vật thể ở hình nền màn hình khóa đè lên đồng hồ 
