@@ -21,3 +21,16 @@ Size: 389048
 MD5sum: a79ab57c414dbc26a6d6a6b8d754f147
 SHA256: f666e59e6aa039e061ae79e06dbfbae590d1bd01d79c7c35de792912cf653e83
 Description: Tùy chỉnh giao diện control centre kéo thả icon giống iOS 18
+
+Package: com.fluxios.moderwallpaper
+Name: ModerWallpaper Beta 3
+Version: 1.0-beta3
+Architecture: iphoneos-arm64
+Maintainer: fluxios
+Section: Tweaks
+Filename: debs/moderwallpaperbeta3.deb
+Size: 730050
+MD5sum: 0f1a8b39dcae75b25bbb245d1a1d1a00
+SHA256: f7f28d3f1e9a66028cfca5f4ed82defc2cd517376ea3b475d3bb7ea025d4a44e
+Description: Tùy chỉnh màn hình khóa nhiều trang giống iOS 16 cho iPhone chạy iOS 15
+
